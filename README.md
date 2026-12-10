@@ -76,16 +76,16 @@ Progress, settings and statistics are kept in the browser's local storage on eac
 Puzzles are generated in the browser every time you start a game. Puzzles with a single answer are checked by a solver
 before you see them:
 
-- **Sudoku family, Futoshiki, Calcudoku, Skyscrapers**: one constraint solver propagates every rule and counts
+- Sudoku family, Futoshiki, Calcudoku, Skyscrapers: one constraint solver propagates every rule and counts
   solutions. Most levels are also checked to be solvable by deduction alone, without guessing; the hard levels of
   Killer, Greater-Than, Kropki, Futoshiki, Calcudoku and Skyscrapers are only guaranteed a single solution.
-- **Kakuro**: the same solver confirms exactly one solution at every size.
-- **Nonogram**: a line solver must finish the picture row by row.
-- **Binairo**: a rule-based solver must finish the grid.
-- **Star Battle, Hitori, Sumplete**: exhaustive search confirms exactly one solution.
-- **Make 24**: an exact-fraction solver confirms every deal can reach 24.
-- **Traffic Jam**: a breadth-first search over every reachable position finds the fewest moves.
-- **Lights Out**: solved exactly over GF(2), which also powers hints.
+- Kakuro: the same solver confirms exactly one solution at every size.
+- Nonogram: a line solver must finish the picture row by row.
+- Binairo: a rule-based solver must finish the grid.
+- Star Battle, Hitori, Sumplete: exhaustive search confirms exactly one solution.
+- Make 24: an exact-fraction solver confirms every deal can reach 24.
+- Traffic Jam: a breadth-first search over every reachable position finds the fewest moves.
+- Lights Out: solved exactly over GF(2), which also powers hints.
 
 ## Credits
 
