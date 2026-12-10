@@ -1,30 +1,26 @@
 # Mind Games
 
-A browser workbook of 54 mind games: sixteen Sudoku variants, number puzzles, logic grids, moving-piece puzzles,
-duels against the computer, brain training and word games. Everything is static HTML, CSS and JavaScript,
-so it runs on GitHub Pages (or any static host) with no build step for the site itself.
+54 puzzle and brain games in the browser: sixteen kinds of Sudoku, number puzzles, logic grids, sliding-block
+puzzles, duels against the computer, brain training and word games. It's plain HTML, CSS and JavaScript with no
+build step.
+
+Play: https://theraghavraman.github.io/mindgames/
+
+There's also a Mac app through [Homebrew](https://github.com/theraghavraman/homebrew-tap) and other
+downloads on the [releases page](https://github.com/theraghavraman/mindgames/releases/latest).
 
 ## One interface for every game
 
 Open `index.html`. On a computer, every game is listed in the sidebar; on a phone, tap a card on the library page.
 A game opens right there, with no page change. Its back arrow returns you to the library, and the browser's back
 button works too. The games you opened most recently stay loaded and paused, so switching between them is instant.
-Links like `https://<your-name>.github.io/<repository>/#/killer-sudoku` open a game directly.
+Links like `https://theraghavraman.github.io/mindgames/#/killer-sudoku` open a game directly.
 
 **`mind-games.html` is the whole collection in one file.** Double-click it to play offline: no server, no internet.
 
-## Put it on GitHub Pages
-
-1. Create a repository and upload the **contents** of this folder to its root (so `index.html` sits at the top).
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, pick your main branch and the `/ (root)` folder, then **Save**.
-4. After a minute the site is live at `https://<your-name>.github.io/<repository>/`.
-
-The empty `.nojekyll` file tells GitHub Pages to serve the files exactly as they are.
-
 ## Try it on your computer
 
-Every page works when opened straight from disk. For the closest match to GitHub Pages, serve the folder:
+Every page works straight from disk. To match GitHub Pages exactly, serve the folder:
 
 ```
 python3 -m http.server 8000
