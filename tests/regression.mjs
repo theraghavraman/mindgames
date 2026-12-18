@@ -172,6 +172,52 @@ test('sudoku: the old end sheet does not open over a new puzzle', async () => {
   equal(await endOpen(page), false, 'end sheet open');
 });
 
+test('sudoku-x: Notes mode and pencil marks survive a reload', async () => {
+  const page = await game('sudoku-x');
+  const ready = () => page.waitForFunction(() => !document.querySelector('.is-busy') && MG.debug.S && document.querySelector('#board [data-i]'));
+  await ready();
+  await sleep(700);
+  const notesOn = () => page.evaluate(() => document.querySelector('[data-t="notes"]').getAttribute('aria-pressed'));
+  /* an empty cell and two digits that are wrong there, so placing either would cost a lifeline */
+  const [i, d, e] = await page.evaluate(() => {
+    const S = MG.debug.S, i = S.values.findIndex(v => !v), wrong = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(k => k !== S.sol[i]);
+    return [i, wrong[0], wrong[1]];
+  });
+  await page.click('[data-t="notes"]');
+  await page.click(`#board [data-i="${i}"]`);
+  await page.keyboard.press(String(d));
+  const before = await page.evaluate(() => ({ givens: MG.debug.S.givens, notes: MG.debug.S.notes }));
+  equal((before.notes[i] >> d) & 1, 1, 'pencil mark before reload');
+  await page.reload();
+  await ready();
+  await sleep(300);
+  const after = await page.evaluate(() => ({ givens: MG.debug.S.givens, notes: MG.debug.S.notes }));
+  equal(after, before, 'givens and pencil marks after reload');
+  equal(await notesOn(), 'true', 'Notes after reload');
+  await page.click(`#board [data-i="${i}"]`);
+  await page.keyboard.press(String(e));
+  const S = await page.evaluate(() => { const S = MG.debug.S; return { v: S.values, n: S.notes, lives: S.lives, mistakes: S.mistakes }; });
+  equal(S.v[i], 0, 'value after the next digit');
+  equal((S.n[i] >> e) & 1, 1, 'pencil mark from the next digit');
+  equal([S.lives, S.mistakes], [3, 0], 'lifelines and mistakes');
+  equal(await page.evaluate(() => document.querySelector('.hearts').getAttribute('aria-label')), '3 of 3 lifelines left', 'hearts');
+  /* a save from before Notes mode was kept still loads, with Notes off */
+  await page.evaluate(() => { const g = MG.store.get('latin:x'); delete g.notesMode; MG.store.set('latin:x', g); });
+  await page.reload();
+  await ready();
+  await sleep(300);
+  equal(await notesOn(), 'false', 'Notes after loading an older save');
+  equal(await page.evaluate(i => MG.debug.S.notes[i], i), S.n[i], 'pencil marks from an older save');
+  /* a new puzzle starts with Notes off */
+  await page.click('[data-t="notes"]');
+  equal(await notesOn(), 'true', 'Notes before a new puzzle');
+  await again(page);
+  await sleep(300);
+  await ready();
+  equal(await notesOn(), 'false', 'Notes on a new puzzle');
+  equal(page.errors, [], 'errors');
+});
+
 /* -------------------------------------------------------------- P1 */
 const solve24 = page => page.evaluate(() => {
   const cards = () => [...document.querySelectorAll('.m24 button')];
