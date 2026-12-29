@@ -339,7 +339,7 @@ function start(vid) {
   function persist() {
     if (!S || !spec) return;
     if (S.status !== 'playing') { MG.store.del(KEY); return; }
-    MG.store.set(KEY, Object.assign({}, S, { spec: pack(spec), history: S.history.slice(-250), elapsed: api.timer.elapsed }));
+    MG.store.set(KEY, Object.assign({}, S, { spec: pack(spec), history: S.history.slice(-250), elapsed: api.timer.elapsed, notesMode: ui.notes }));
   }
   function load() {
     const g = MG.store.get(KEY);
@@ -349,7 +349,8 @@ function start(vid) {
       if (!['sol', 'givens', 'values', 'notes', 'hinted'].every(k => Array.isArray(g[k]) && g[k].length === n)) return false;
       setSpec(sp);
       g.history = Array.isArray(g.history) ? g.history : [];
-      S = g; delete S.spec;
+      ui.notes = g.notesMode === true;
+      S = g; delete S.spec; delete S.notesMode;
       countTotals();
       api.setLevel(g.level);
       buildBoard();
@@ -450,7 +451,7 @@ function start(vid) {
   }
   function toggleNotes() {
     if (!S || api.isBusy || S.status !== 'playing') return;
-    ui.notes = !ui.notes; renderChrome(); MG.announce(ui.notes ? 'Notes on' : 'Notes off');
+    ui.notes = !ui.notes; persist(); renderChrome(); MG.announce(ui.notes ? 'Notes on' : 'Notes off');
   }
   function useHint() {
     if (!api.canPlay() || S.status !== 'playing') return;
